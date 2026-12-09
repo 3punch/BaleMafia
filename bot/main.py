@@ -17,8 +17,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
+import signal
 import sys
 
 try:
@@ -122,8 +124,49 @@ def main() -> None:
         format="%(asctime)s  %(levelname)-7s %(name)s: %(message)s",
     )
     bot = build_bot(cfg.token)
+
+    async def runner() -> None:
+        """
+        اجرای بات تا وقتی سیگنال خاموشی برسد.
+
+        GitHub Actions وقتی job را قطع می‌کند SIGTERM می‌فرستد؛ اگر آن را
+        بگیریم، بات تمیز بسته می‌شود و لاگ «قطع شد» با خطای عجیب پر نمی‌شود.
+        """
+        stop = asyncio.Event()
+        loop = asyncio.get_running_loop()
+        for sig in (signal.SIGTERM, signal.SIGINT):
+            try:
+                loop.add_signal_handler(sig, stop.set)
+            except (NotImplementedError, RuntimeError):
+                pass          # ویندوز: پشتیبانی نمی‌شود
+
+        task = asyncio.create_task(bot.connect())
+        done, _ = await asyncio.wait({task, asyncio.ensure_future(stop.wait())},
+                                     return_when=asyncio.FIRST_COMPLETED)
+        if task in done:
+            task.result()      # اگر خودش خطا داد، بالا بیاید
+        else:
+            log.info("سیگنال خاموشی رسید — بستن تمیز بات…")
+            task.cancel()
+            try:
+                await task
+            except (asyncio.CancelledError, Exception):
+                pass
+        await bot.close()
+        log.info("بات بسته شد.")
+
     log.info("starting bot…")
-    bot.run()
+    try:
+        asyncio.run(runner())
+    except KeyboardInterrupt:
+        pass
+    except Exception as exc:
+        # توکن غلط، مسدود بودن شبکه، یا هر خطای کشندهٔ دیگر.
+        # با کد خطا خارج می‌شویم تا حلقهٔ ری‌استارت بی‌فایده نچرخد.
+        log.error("بات به‌درستی اجرا نشد: %s: %s", type(exc).__name__, exc)
+        if "token" in str(exc).lower() or "unauthorized" in str(exc).lower():
+            log.error("→ توکن را بررسی کن: باید مثل 123456789:AAH... باشد و از BotFather بله آمده باشد.")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
