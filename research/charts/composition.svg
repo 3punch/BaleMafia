@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="Vazirmatn, 'Segoe UI', Tahoma, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/>
+<text x="258.0" y="386.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0</text>
+<text x="350.6" y="386.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">2</text>
+<text x="443.2" y="386.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">4</text>
+<text x="535.8" y="386.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">6</text>
+<text x="628.5" y="386.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">8</text>
+<text x="721.1" y="386.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">10</text>
+<text x="813.7" y="386.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">12</text>
+<line x1="258.0" y1="364.0" x2="860.0" y2="364.0" stroke="#ccc6d9" stroke-width="1.4"/>
+<line x1="258.0" y1="364.0" x2="258.0" y2="58.0" stroke="#ccc6d9" stroke-width="1.4"/>
+<text x="559.0" y="416.0" font-size="12" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">تعداد بازیکنان هر ساید</text>
+<rect x="258.0" y="62.0" width="322.2" height="34.0" rx="4" fill="#0d7d70" opacity="1"/>
+<text x="419.1" y="83.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700" opacity="1">7</text>
+<rect x="582.2" y="62.0" width="90.6" height="34.0" rx="4" fill="#a92a30" opacity="1"/>
+<text x="627.5" y="83.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700" opacity="1">2</text>
+<text x="244.0" y="83.5" font-size="11" fill="#15141c" text-anchor="end" font-weight="600" opacity="1">کلاسیک ۹ نفره</text>
+<rect x="258.0" y="112.0" width="368.5" height="34.0" rx="4" fill="#0d7d70" opacity="1"/>
+<text x="442.2" y="133.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700" opacity="1">8</text>
+<rect x="628.5" y="112.0" width="136.9" height="34.0" rx="4" fill="#a92a30" opacity="1"/>
+<text x="696.9" y="133.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700" opacity="1">3</text>
+<text x="244.0" y="133.5" font-size="11" fill="#15141c" text-anchor="end" font-weight="600" opacity="1">کلاسیک ۱۱ نفره</text>
+<rect x="258.0" y="162.0" width="322.2" height="34.0" rx="4" fill="#0d7d70" opacity="1"/>
+<text x="419.1" y="183.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700" opacity="1">7</text>
+<rect x="582.2" y="162.0" width="136.9" height="34.0" rx="4" fill="#a92a30" opacity="1"/>
+<text x="650.6" y="183.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700" opacity="1">3</text>
+<text x="244.0" y="183.5" font-size="11" fill="#15141c" text-anchor="end" font-weight="600" opacity="1">بازپرس (شهروند و مافیا)</text>
+<rect x="258.0" y="212.0" width="275.8" height="34.0" rx="4" fill="#0d7d70" opacity="1"/>
+<text x="395.9" y="233.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700" opacity="1">6</text>
+<rect x="535.8" y="212.0" width="183.2" height="34.0" rx="4" fill="#a92a30" opacity="1"/>
+<text x="627.5" y="233.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700" opacity="1">4</text>
+<rect x="721.1" y="212.0" width="44.3" height="34.0" rx="4" fill="#6a3d8f" opacity="1"/>
+<text x="743.2" y="233.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700" opacity="1">1</text>
+<text x="244.0" y="233.5" font-size="11" fill="#15141c" text-anchor="end" font-weight="600" opacity="1">پدرخوانده ۱۱ نفره</text>
+<rect x="258.0" y="262.0" width="322.2" height="34.0" rx="4" fill="#0d7d70" opacity="1"/>
+<text x="419.1" y="283.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700" opacity="1">7</text>
+<rect x="582.2" y="262.0" width="183.2" height="34.0" rx="4" fill="#a92a30" opacity="1"/>
+<text x="673.8" y="283.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700" opacity="1">4</text>
+<rect x="767.4" y="262.0" width="44.3" height="34.0" rx="4" fill="#6a3d8f" opacity="1"/>
+<text x="789.5" y="283.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700" opacity="1">1</text>
+<text x="244.0" y="283.5" font-size="11" fill="#15141c" text-anchor="end" font-weight="600" opacity="1">مذاکره ۱۲ نفره</text>
+<line x1="258.0" y1="18.0" x2="278.0" y2="18.0" stroke="#0d7d70" stroke-width="3.4"/>
+<text x="285.0" y="22.0" font-size="11.2" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">شهروند</text>
+<line x1="354.0" y1="18.0" x2="374.0" y2="18.0" stroke="#a92a30" stroke-width="3.4"/>
+<text x="381.0" y="22.0" font-size="11.2" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">مافیا</text>
+<line x1="450.0" y1="18.0" x2="470.0" y2="18.0" stroke="#6a3d8f" stroke-width="3.4"/>
+<text x="477.0" y="22.0" font-size="11.2" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">مستقل</text>
+</svg>

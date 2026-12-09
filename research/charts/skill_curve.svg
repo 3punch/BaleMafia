@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="Vazirmatn, 'Segoe UI', Tahoma, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="92.0" y1="404.0" x2="750.0" y2="404.0" stroke="#ece9f2" stroke-width="1"/>
+<text x="80.0" y="408.0" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">0٪</text>
+<line x1="92.0" y1="317.0" x2="750.0" y2="317.0" stroke="#ece9f2" stroke-width="1"/>
+<text x="80.0" y="321.0" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">25٪</text>
+<line x1="92.0" y1="230.0" x2="750.0" y2="230.0" stroke="#ece9f2" stroke-width="1"/>
+<text x="80.0" y="234.0" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">50٪</text>
+<line x1="92.0" y1="143.0" x2="750.0" y2="143.0" stroke="#ece9f2" stroke-width="1"/>
+<text x="80.0" y="147.0" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">75٪</text>
+<line x1="92.0" y1="56.0" x2="750.0" y2="56.0" stroke="#ece9f2" stroke-width="1"/>
+<text x="80.0" y="60.0" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">100٪</text>
+<text x="133.1" y="426.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0.2</text>
+<text x="215.4" y="426.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0.3</text>
+<text x="297.6" y="426.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0.4</text>
+<text x="379.9" y="426.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0.5</text>
+<text x="462.1" y="426.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0.6</text>
+<text x="544.4" y="426.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0.7</text>
+<text x="626.6" y="426.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0.8</text>
+<text x="708.9" y="426.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0.9</text>
+<line x1="92.0" y1="404.0" x2="750.0" y2="404.0" stroke="#ccc6d9" stroke-width="1.4"/>
+<line x1="92.0" y1="404.0" x2="92.0" y2="56.0" stroke="#ccc6d9" stroke-width="1.4"/>
+<text x="20" y="230.0" font-size="12" fill="#6f6d7e" text-anchor="middle" transform="rotate(-90 20 230.0)">درصد برد شهروندان</text>
+<text x="421.0" y="466.0" font-size="12" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">مهارت ادراکی شهروندان (p)</text>
+<line x1="92.0" y1="230.0" x2="750.0" y2="230.0" stroke="#9d97ae" stroke-width="1.2" stroke-dasharray="6 4"/>
+<rect x="94.0" y="215.0" width="88.8" height="14.0" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="100.0" y="226.0" font-size="10" fill="#8d87a0" text-anchor="start" font-weight="400" opacity="1">خط تعادل ۵۰٪</text>
+<path d="M 133.1 312.6 L 215.4 269.8 L 297.6 225.8 L 379.9 175.1 L 462.1 130.8 L 544.4 97.5 L 626.6 71.2 L 708.9 59.5" fill="none" stroke="#1d5fa8" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="133.1" cy="312.6" r="3.6" fill="#1d5fa8" stroke="#fff" stroke-width="1.8"/>
+<circle cx="215.4" cy="269.8" r="3.6" fill="#1d5fa8" stroke="#fff" stroke-width="1.8"/>
+<circle cx="297.6" cy="225.8" r="3.6" fill="#1d5fa8" stroke="#fff" stroke-width="1.8"/>
+<circle cx="379.9" cy="175.1" r="3.6" fill="#1d5fa8" stroke="#fff" stroke-width="1.8"/>
+<circle cx="462.1" cy="130.8" r="3.6" fill="#1d5fa8" stroke="#fff" stroke-width="1.8"/>
+<circle cx="544.4" cy="97.5" r="3.6" fill="#1d5fa8" stroke="#fff" stroke-width="1.8"/>
+<circle cx="626.6" cy="71.2" r="3.6" fill="#1d5fa8" stroke="#fff" stroke-width="1.8"/>
+<circle cx="708.9" cy="59.5" r="3.6" fill="#1d5fa8" stroke="#fff" stroke-width="1.8"/>
+<path d="M 133.1 390.9 L 215.4 380.3 L 297.6 356.8 L 379.9 326.0 L 462.1 280.8 L 544.4 229.1 L 626.6 172.4 L 708.9 114.3" fill="none" stroke="#0d7d70" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="133.1" cy="390.9" r="3.6" fill="#0d7d70" stroke="#fff" stroke-width="1.8"/>
+<circle cx="215.4" cy="380.3" r="3.6" fill="#0d7d70" stroke="#fff" stroke-width="1.8"/>
+<circle cx="297.6" cy="356.8" r="3.6" fill="#0d7d70" stroke="#fff" stroke-width="1.8"/>
+<circle cx="379.9" cy="326.0" r="3.6" fill="#0d7d70" stroke="#fff" stroke-width="1.8"/>
+<circle cx="462.1" cy="280.8" r="3.6" fill="#0d7d70" stroke="#fff" stroke-width="1.8"/>
+<circle cx="544.4" cy="229.1" r="3.6" fill="#0d7d70" stroke="#fff" stroke-width="1.8"/>
+<circle cx="626.6" cy="172.4" r="3.6" fill="#0d7d70" stroke="#fff" stroke-width="1.8"/>
+<circle cx="708.9" cy="114.3" r="3.6" fill="#0d7d70" stroke="#fff" stroke-width="1.8"/>
+<path d="M 133.1 371.6 L 215.4 340.5 L 297.6 294.8 L 379.9 239.5 L 462.1 180.8 L 544.4 127.1 L 626.6 89.6 L 708.9 65.2" fill="none" stroke="#a9761a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="133.1" cy="371.6" r="3.6" fill="#a9761a" stroke="#fff" stroke-width="1.8"/>
+<circle cx="215.4" cy="340.5" r="3.6" fill="#a9761a" stroke="#fff" stroke-width="1.8"/>
+<circle cx="297.6" cy="294.8" r="3.6" fill="#a9761a" stroke="#fff" stroke-width="1.8"/>
+<circle cx="379.9" cy="239.5" r="3.6" fill="#a9761a" stroke="#fff" stroke-width="1.8"/>
+<circle cx="462.1" cy="180.8" r="3.6" fill="#a9761a" stroke="#fff" stroke-width="1.8"/>
+<circle cx="544.4" cy="127.1" r="3.6" fill="#a9761a" stroke="#fff" stroke-width="1.8"/>
+<circle cx="626.6" cy="89.6" r="3.6" fill="#a9761a" stroke="#fff" stroke-width="1.8"/>
+<circle cx="708.9" cy="65.2" r="3.6" fill="#a9761a" stroke="#fff" stroke-width="1.8"/>
+<path d="M 133.1 400.7 L 215.4 394.5 L 297.6 381.4 L 379.9 357.8 L 462.1 322.6 L 544.4 270.9 L 626.6 207.9 L 708.9 137.0" fill="none" stroke="#8a6d3b" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="133.1" cy="400.7" r="3.6" fill="#8a6d3b" stroke="#fff" stroke-width="1.8"/>
+<circle cx="215.4" cy="394.5" r="3.6" fill="#8a6d3b" stroke="#fff" stroke-width="1.8"/>
+<circle cx="297.6" cy="381.4" r="3.6" fill="#8a6d3b" stroke="#fff" stroke-width="1.8"/>
+<circle cx="379.9" cy="357.8" r="3.6" fill="#8a6d3b" stroke="#fff" stroke-width="1.8"/>
+<circle cx="462.1" cy="322.6" r="3.6" fill="#8a6d3b" stroke="#fff" stroke-width="1.8"/>
+<circle cx="544.4" cy="270.9" r="3.6" fill="#8a6d3b" stroke="#fff" stroke-width="1.8"/>
+<circle cx="626.6" cy="207.9" r="3.6" fill="#8a6d3b" stroke="#fff" stroke-width="1.8"/>
+<circle cx="708.9" cy="137.0" r="3.6" fill="#8a6d3b" stroke="#fff" stroke-width="1.8"/>
+<path d="M 133.1 332.9 L 215.4 308.1 L 297.6 278.5 L 379.9 239.8 L 462.1 197.7 L 544.4 150.0 L 626.6 108.4 L 708.9 72.3" fill="none" stroke="#1d5fa8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M 133.1 397.7 L 215.4 393.7 L 297.6 387.5 L 379.9 378.4 L 462.1 362.9 L 544.4 344.1 L 626.6 314.8 L 708.9 277.3" fill="none" stroke="#0d7d70" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M 133.1 387.0 L 215.4 374.6 L 297.6 359.0 L 379.9 338.4 L 462.1 309.7 L 544.4 264.0 L 626.6 213.9 L 708.9 138.1" fill="none" stroke="#a9761a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M 133.1 402.9 L 215.4 401.6 L 297.6 399.0 L 379.9 397.4 L 462.1 392.3 L 544.4 382.6 L 626.6 367.0 L 708.9 338.6" fill="none" stroke="#8a6d3b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="768.0" y1="62.0" x2="788.0" y2="62.0" stroke="#1d5fa8" stroke-width="3"/>
+<text x="794.0" y="66.0" font-size="10.8" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">9 بازیکن</text>
+<line x1="768.0" y1="81.0" x2="788.0" y2="81.0" stroke="#0d7d70" stroke-width="3"/>
+<text x="794.0" y="85.0" font-size="10.8" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">11 بازیکن</text>
+<line x1="768.0" y1="100.0" x2="788.0" y2="100.0" stroke="#a9761a" stroke-width="3"/>
+<text x="794.0" y="104.0" font-size="10.8" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">13 بازیکن</text>
+<line x1="768.0" y1="119.0" x2="788.0" y2="119.0" stroke="#8a6d3b" stroke-width="3"/>
+<text x="794.0" y="123.0" font-size="10.8" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">15 بازیکن</text>
+<line x1="768.0" y1="166.0" x2="788.0" y2="166.0" stroke="#ccc6d9" stroke-width="2.6"/>
+<text x="795.0" y="170.0" font-size="10.2" fill="#6f6d7e" text-anchor="start" font-weight="400" opacity="1">تشخیص پراکندهٔ مافیا</text>
+<line x1="768.0" y1="186.0" x2="788.0" y2="186.0" stroke="#ccc6d9" stroke-width="2.6" stroke-dasharray="5 4"/>
+<text x="795.0" y="190.0" font-size="10.2" fill="#6f6d7e" text-anchor="start" font-weight="400" opacity="1">هم‌گرایی روی یک مافیا</text>
+</svg>

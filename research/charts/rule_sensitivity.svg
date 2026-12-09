@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" font-family="Vazirmatn, 'Segoe UI', Tahoma, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="70.0" y1="338.0" x2="906.0" y2="338.0" stroke="#ece9f2" stroke-width="1"/>
+<text x="58.0" y="342.0" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">0٪</text>
+<line x1="70.0" y1="267.5" x2="906.0" y2="267.5" stroke="#ece9f2" stroke-width="1"/>
+<text x="58.0" y="271.5" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">25٪</text>
+<line x1="70.0" y1="197.0" x2="906.0" y2="197.0" stroke="#ece9f2" stroke-width="1"/>
+<text x="58.0" y="201.0" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">50٪</text>
+<line x1="70.0" y1="126.5" x2="906.0" y2="126.5" stroke="#ece9f2" stroke-width="1"/>
+<text x="58.0" y="130.5" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">75٪</text>
+<line x1="70.0" y1="56.0" x2="906.0" y2="56.0" stroke="#ece9f2" stroke-width="1"/>
+<text x="58.0" y="60.0" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">100٪</text>
+<line x1="70.0" y1="338.0" x2="906.0" y2="338.0" stroke="#ccc6d9" stroke-width="1.4"/>
+<line x1="70.0" y1="338.0" x2="70.0" y2="56.0" stroke="#ccc6d9" stroke-width="1.4"/>
+<text x="20" y="197.0" font-size="12" fill="#6f6d7e" text-anchor="middle" transform="rotate(-90 20 197.0)">درصد برد شهروندان</text>
+<rect x="110.7" y="299.8" width="26.0" height="38.2" rx="4" fill="#1d5fa8" opacity="1"/>
+<text x="123.7" y="293.8" font-size="9.6" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">14</text>
+<rect x="142.7" y="307.3" width="26.0" height="30.7" rx="4" fill="#0d7d70" opacity="1"/>
+<text x="155.7" y="301.3" font-size="9.6" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">11</text>
+<text x="139.7" y="384.0" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="400" opacity="1">شروع با شب، اکثریت ساده</text>
+<rect x="250.0" y="252.6" width="26.0" height="85.4" rx="4" fill="#1d5fa8" opacity="1"/>
+<text x="263.0" y="246.6" font-size="9.6" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">30</text>
+<rect x="282.0" y="270.2" width="26.0" height="67.8" rx="4" fill="#0d7d70" opacity="1"/>
+<text x="295.0" y="264.2" font-size="9.6" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">24</text>
+<text x="279.0" y="384.0" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="400" opacity="1">شروع با روز</text>
+<rect x="389.3" y="337.5" width="26.0" height="0.5" rx="4" fill="#1d5fa8" opacity="1"/>
+<text x="402.3" y="331.5" font-size="9.6" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">0.2</text>
+<rect x="421.3" y="337.9" width="26.0" height="0.1" rx="4" fill="#0d7d70" opacity="1"/>
+<text x="434.3" y="331.9" font-size="9.6" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">0.1</text>
+<text x="418.3" y="384.0" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="400" opacity="1">رأی مافیا در روز</text>
+<rect x="528.7" y="337.3" width="26.0" height="0.7" rx="4" fill="#1d5fa8" opacity="1"/>
+<text x="541.7" y="331.3" font-size="9.6" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">0.2</text>
+<rect x="560.7" y="338.0" width="26.0" height="0.0" rx="4" fill="#0d7d70" opacity="1"/>
+<text x="573.7" y="332.0" font-size="9.6" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">0.0</text>
+<text x="557.7" y="384.0" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="400" opacity="1">اکثریت مطلق لازم</text>
+<rect x="668.0" y="320.3" width="26.0" height="17.7" rx="4" fill="#1d5fa8" opacity="1"/>
+<text x="681.0" y="314.3" font-size="9.6" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">6.3</text>
+<rect x="700.0" y="327.5" width="26.0" height="10.5" rx="4" fill="#0d7d70" opacity="1"/>
+<text x="713.0" y="321.5" font-size="9.6" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">3.7</text>
+<text x="697.0" y="384.0" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="400" opacity="1">نصف روزها بی‌اعدام</text>
+<rect x="807.3" y="337.9" width="26.0" height="0.1" rx="4" fill="#1d5fa8" opacity="1"/>
+<text x="820.3" y="331.9" font-size="9.6" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">0.0</text>
+<rect x="839.3" y="338.0" width="26.0" height="0.0" rx="4" fill="#0d7d70" opacity="1"/>
+<text x="852.3" y="332.0" font-size="9.6" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">0.0</text>
+<text x="836.3" y="384.0" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="400" opacity="1">همه سخت‌گیرانه</text>
+<line x1="70.0" y1="16.0" x2="90.0" y2="16.0" stroke="#1d5fa8" stroke-width="3.4"/>
+<text x="97.0" y="20.0" font-size="11.2" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">۱۱ بازیکن / ۳ مافیا</text>
+<line x1="220.0" y1="16.0" x2="240.0" y2="16.0" stroke="#0d7d70" stroke-width="3.4"/>
+<text x="247.0" y="20.0" font-size="11.2" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">۱۵ بازیکن / ۴ مافیا</text>
+</svg>

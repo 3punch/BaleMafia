@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+بات مافیا برای پیام‌رسان بله
+============================
+
+اجرا:
+
+    export BALE_TOKEN="توکنی که از @BotFather گرفتی"
+    pip install -r requirements.txt
+    python3 -m bot.main
+
+ساختار:
+    bot/engine/  موتور بازی (مستقل از بله، تست‌شده با خودبازی)
+    bot/app/     اتصال به بله: هندلرها، دکمه‌ها، متن‌ها
+"""
+
+from __future__ import annotations
+
+import logging
+import os
+import sys
+
+from bale import Bot, CallbackQuery, Message
+
+from .app import handlers as H
+from .app import texts as T
+from .config import Config
+
+log = logging.getLogger("mafia")
+
+
+def build_bot(token: str) -> Bot:
+    bot = Bot(token=token)
+
+    # ----------------------------- پیام‌ها -----------------------------
+    @bot.listen("on_message")
+    async def on_message(message: Message) -> None:
+        text = (message.content or "").strip()
+        if not text.startswith("/"):
+            return
+        cmd = text.split()[0].lstrip("/").split("@")[0].lower()
+
+        # فقط دستورات شناخته‌شده
+        routes = {
+            "start": H.cmd_start,
+            "help": H.cmd_help,
+            "rules": H.cmd_help,
+            "mafia": H.cmd_mafia,
+            "join": H.cmd_join,
+            "leave": H.cmd_leave,
+            "me": H.cmd_me,
+            "status": H.cmd_status,
+            "settings": H.cmd_rules_admin,
+            "vote": H.cmd_vote,
+            "pass": H.cmd_pass,
+            "cancel": H.cmd_cancel,
+        }
+        if cmd == "start" and message.chat.type != "private":
+            # در گروه /start به معنای شروع بازی است
+            await H.cmd_start_game(message, bot)
+            return
+        fn = routes.get(cmd)
+        if fn:
+            try:
+                await fn(message, bot)
+            except Exception:
+                log.exception("command /%s failed", cmd)
+
+    # ----------------------------- دکمه‌ها ------------------------------
+    @bot.listen("on_callback")
+    async def on_callback(cb: CallbackQuery) -> None:
+        try:
+            await H.on_callback(cb, bot)
+        except Exception:
+            log.exception("callback failed: %s", cb.data)
+
+    # ----------------------------- خطاها --------------------------------
+    @bot.listen("on_error")
+    async def on_error(event: str, exc: Exception) -> None:
+        log.exception("event %s failed", event)
+
+    @bot.listen("on_ready")
+    async def on_ready() -> None:
+        log.info("bot ready: %s", bot.user)
+
+    return bot
+
+
+def main() -> None:
+    cfg = Config.from_env()
+    cfg.validate()
+
+    logging.basicConfig(
+        level=cfg.log_level,
+        format="%(asctime)s  %(levelname)-7s %(name)s: %(message)s",
+    )
+    bot = build_bot(cfg.token)
+    log.info("starting bot…")
+    bot.run()
+
+
+if __name__ == "__main__":
+    main()

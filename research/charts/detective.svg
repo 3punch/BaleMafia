@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="Vazirmatn, 'Segoe UI', Tahoma, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="86.0" y1="362.0" x2="766.0" y2="362.0" stroke="#ece9f2" stroke-width="1"/>
+<text x="74.0" y="366.0" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">0٪</text>
+<line x1="86.0" y1="274.6" x2="766.0" y2="274.6" stroke="#ece9f2" stroke-width="1"/>
+<text x="74.0" y="278.6" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">20٪</text>
+<line x1="86.0" y1="187.1" x2="766.0" y2="187.1" stroke="#ece9f2" stroke-width="1"/>
+<text x="74.0" y="191.1" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">40٪</text>
+<line x1="86.0" y1="99.7" x2="766.0" y2="99.7" stroke="#ece9f2" stroke-width="1"/>
+<text x="74.0" y="103.7" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">60٪</text>
+<line x1="86.0" y1="362.0" x2="766.0" y2="362.0" stroke="#ccc6d9" stroke-width="1.4"/>
+<line x1="86.0" y1="362.0" x2="86.0" y2="56.0" stroke="#ccc6d9" stroke-width="1.4"/>
+<text x="20" y="209.0" font-size="12" fill="#6f6d7e" text-anchor="middle" transform="rotate(-90 20 209.0)">درصد برد شهروندان</text>
+<rect x="110.0" y="166.9" width="44.0" height="195.1" rx="5" fill="#b3adc0" opacity="1"/>
+<text x="132.0" y="159.9" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">45</text>
+<rect x="162.0" y="117.9" width="44.0" height="244.1" rx="5" fill="#a9761a" opacity="1"/>
+<text x="184.0" y="110.9" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">56</text>
+<rect x="214.0" y="91.7" width="44.0" height="270.3" rx="5" fill="#0d7d70" opacity="1"/>
+<text x="236.0" y="84.7" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">62</text>
+<rect x="266.0" y="62.7" width="44.0" height="299.3" rx="5" fill="#1d5fa8" opacity="1"/>
+<text x="288.0" y="55.7" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">68</text>
+<text x="210.0" y="406.0" font-size="11.5" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">9 بازیکن</text>
+<rect x="346.0" y="316.8" width="44.0" height="45.2" rx="5" fill="#b3adc0" opacity="1"/>
+<text x="368.0" y="309.8" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">10</text>
+<rect x="398.0" y="273.8" width="44.0" height="88.2" rx="5" fill="#a9761a" opacity="1"/>
+<text x="420.0" y="266.8" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">20</text>
+<rect x="450.0" y="235.5" width="44.0" height="126.5" rx="5" fill="#0d7d70" opacity="1"/>
+<text x="472.0" y="228.5" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">29</text>
+<rect x="502.0" y="205.9" width="44.0" height="156.1" rx="5" fill="#1d5fa8" opacity="1"/>
+<text x="524.0" y="198.9" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">36</text>
+<text x="446.0" y="406.0" font-size="11.5" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">11 بازیکن</text>
+<rect x="582.0" y="256.1" width="44.0" height="105.9" rx="5" fill="#b3adc0" opacity="1"/>
+<text x="604.0" y="249.1" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">24</text>
+<rect x="634.0" y="179.8" width="44.0" height="182.2" rx="5" fill="#a9761a" opacity="1"/>
+<text x="656.0" y="172.8" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">42</text>
+<rect x="686.0" y="137.9" width="44.0" height="224.1" rx="5" fill="#0d7d70" opacity="1"/>
+<text x="708.0" y="130.9" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">51</text>
+<rect x="738.0" y="95.1" width="44.0" height="266.9" rx="5" fill="#1d5fa8" opacity="1"/>
+<text x="760.0" y="88.1" font-size="10.4" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">61</text>
+<text x="682.0" y="406.0" font-size="11.5" fill="#15141c" text-anchor="middle" font-weight="700" opacity="1">13 بازیکن</text>
+<line x1="86.0" y1="16.0" x2="106.0" y2="16.0" stroke="#b3adc0" stroke-width="3.4"/>
+<text x="113.0" y="20.0" font-size="11.2" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">بدون کارآگاه</text>
+<line x1="204.0" y1="16.0" x2="224.0" y2="16.0" stroke="#a9761a" stroke-width="3.4"/>
+<text x="231.0" y="20.0" font-size="11.2" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">اعتماد کم</text>
+<line x1="322.0" y1="16.0" x2="342.0" y2="16.0" stroke="#0d7d70" stroke-width="3.4"/>
+<text x="349.0" y="20.0" font-size="11.2" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">اعتماد متوسط</text>
+<line x1="440.0" y1="16.0" x2="460.0" y2="16.0" stroke="#1d5fa8" stroke-width="3.4"/>
+<text x="467.0" y="20.0" font-size="11.2" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">اعتماد کامل</text>
+</svg>
