@@ -26,8 +26,20 @@ from ..engine.game import Game, GameError, Phase
 from ..engine.roles import ROLES, SCENARIOS, Rules, Side
 from . import keyboards as KB
 from . import texts as T
+from . import transport as TX
 
 log = logging.getLogger(__name__)
+
+
+def uid_of(obj) -> int:
+    """
+    شناسهٔ عددی کاربر/چت از یک آبجکت بله.
+
+    نکته: در python-bale-bot، `User.user_id` رشته برمی‌گرداند
+    (`str(self.id)`) در حالی که `Chat.id` عدد است. اگر این‌ها را قاطی کنیم،
+    یک نفر می‌تواند دو صندلی بگیرد (کلید `'5'` و `5` در دیکشنری جدا هستند).
+    """
+    return int(obj.user_id if hasattr(obj, "user_id") else obj.id)
 
 # chat_id -> Game
 GAMES: dict[int, Game] = {}
@@ -63,104 +75,177 @@ def game_of(chat_id: int) -> Optional[Game]:
 
 async def is_admin(bot: Bot, chat_id: int, user_id: int) -> bool:
     try:
-        admins = await bot.get_chat_administrators(chat_id)
-        return any(a.user.user_id == user_id for a in admins)
+        admins = await bot.get_chat_administrators(chat_id) or []
+        return any(int(a.user.user_id) == int(user_id) for a in admins)
     except Exception:
         return True      # در نبود دسترسی، مانع بازی نشو
 
 
-async def dm(bot: Bot, user_id: int, text: str, components=None) -> None:
-    """ارسال پیام خصوصی؛ اگر کاربر بات را بلاک کرده باشد، خطا را می‌بلعیم."""
+# کاربرانی که ثابت شده می‌توانیم به‌شان پیام خصوصی بفرستیم
+REACHABLE: set[int] = set()
+# کاربرانی که ثابت شده نمی‌شود (بات را استارت نکرده/بلاک کرده)
+UNREACHABLE: set[int] = set()
+
+
+async def dm(bot: Bot, user_id: int, text: str, components=None) -> bool:
+    """
+    ارسال پیام خصوصی.
+
+    خروجی: True اگر پیام رفت، False اگر کاربر بات را استارت نکرده باشد.
+    این تمایز مهم است: بدون آن، بازیکن با خیال راحت ثبت‌نام می‌کند و
+    وسط بازی می‌فهمد کارت نقشش هرگز نرسیده.
+    """
+    user_id = int(user_id)
     try:
-        await bot.send_message(user_id, text, components=components)
+        await TX.send(bot, user_id, text, components=components)
+        REACHABLE.add(user_id)
+        UNREACHABLE.discard(user_id)
+        return True
     except Exception as e:
         log.warning("DM to %s failed: %s", user_id, e)
+        UNREACHABLE.add(user_id)
+        REACHABLE.discard(user_id)
+        return False
+
+
+def is_reachable(user_id: int) -> bool:
+    """وضعیت «می‌توان به این کاربر پیام داد» — سه‌حالته: بله / نه / نامعلوم."""
+    user_id = int(user_id)
+    if user_id in UNREACHABLE:
+        return False
+    return True      # نامعلوم را «بله» می‌گیریم تا بازی بیهوده بلوکه نشود
 
 
 # ---------------------------------------------------------------------------
 # منو و شروع
 # ---------------------------------------------------------------------------
 async def cmd_start(message: Message, bot: Bot) -> None:
-    await message.reply(T.WELCOME)
+    await TX.send(bot, message.chat.id, T.WELCOME)
 
 
 async def cmd_help(message: Message, bot: Bot) -> None:
-    await message.reply(T.HELP)
+    await TX.send(bot, message.chat.id, T.HELP)
 
 
 async def cmd_mafia(message: Message, bot: Bot) -> None:
     """ساخت بازی جدید یا نمایش وضعیت."""
-    chat_id = message.chat.id
+    chat_id = int(message.chat.id)
     if chat_id in GAMES and GAMES[chat_id].phase != Phase.FINISHED:
-        await message.reply("⚠️ در این گروه یک بازی فعال هست. اول آن را تمام کنید.")
+        await TX.send(bot, message.chat.id, "⚠️ در این گروه یک بازی فعال هست. اول آن را تمام کنید.")
         return
     g = Game(chat_id=chat_id, scenario=SCENARIOS["godfather"], rules=Rules(),
-             host_id=message.from_user.user_id)
+             host_id=uid_of(message.from_user))
     GAMES[chat_id] = g
-    await message.reply(T.lobby_text(g), components=KB.lobby(g))
+    await TX.send(bot, message.chat.id, T.lobby_text(g), components=KB.lobby(g))
 
 
 async def cmd_join(message: Message, bot: Bot) -> None:
     g = game_of(message.chat.id)
     if not g:
-        await message.reply("بازی فعال نیست. با `/mafia` یکی بساز.")
+        await TX.send(bot, message.chat.id, "بازی فعال نیست. با `/mafia` یکی بساز.")
         return
     if g.phase != Phase.LOBBY:
-        await message.reply("ثبت‌نام بسته شده است.")
+        await TX.send(bot, message.chat.id, "ثبت‌نام بسته شده است.")
         return
     try:
-        g.join(message.from_user.user_id, message.from_user.first_name or "بازیکن")
+        g.join(uid_of(message.from_user), message.from_user.first_name or "بازیکن")
     except GameError as e:
-        await message.reply(f"⚠️ {e}")
+        await TX.send(bot, message.chat.id, f"⚠️ {e}")
         return
-    PLAYER_CHAT[message.from_user.user_id] = message.chat.id
-    await message.reply(T.lobby_text(g), components=KB.lobby(g))
+    uid = uid_of(message.from_user)
+    PLAYER_CHAT[uid] = int(message.chat.id)
+
+    # تست دسترسی به چت خصوصی — همین‌جا، نه وسط بازی
+    ok = await dm(
+        bot, uid,
+        f"✅ ثبت‌نام شدی: **{message.from_user.first_name}**\n"
+        f"صندلی {g.players[uid].seat} از {g.max_players}\n\n"
+        "کارت نقش را همین‌جا می‌فرستم. تا شروع بازی منتظر بمان.",
+    )
+
+    await TX.send(bot, message.chat.id, T.lobby_text(g), components=KB.lobby(g))
+    if not ok:
+        await TX.send(
+            bot, message.chat.id,
+            f"⚠️ **{message.from_user.first_name}** ثبت‌نام شد، اما نتوانستم به "
+            "چت خصوصی‌اش پیام بدهم.\n"
+            "بازیکن باید یک‌بار بات را در چت خصوصی `/start` کند، "
+            "وگرنه کارت نقشش را نمی‌بیند.",
+        )
 
 
 async def cmd_leave(message: Message, bot: Bot) -> None:
     g = game_of(message.chat.id)
     if not g or g.phase != Phase.LOBBY:
-        await message.reply("الان نمی‌توانی خارج شوی.")
+        await TX.send(bot, message.chat.id, "الان نمی‌توانی خارج شوی.")
         return
-    if g.leave(message.from_user.user_id):
-        PLAYER_CHAT.pop(message.from_user.user_id, None)
-        await message.reply(T.lobby_text(g), components=KB.lobby(g))
+    if g.leave(uid_of(message.from_user)):
+        PLAYER_CHAT.pop(uid_of(message.from_user), None)
+        await TX.send(bot, message.chat.id, T.lobby_text(g), components=KB.lobby(g))
     else:
-        await message.reply("شما در این بازی نبودید.")
+        await TX.send(bot, message.chat.id, "شما در این بازی نبودید.")
 
 
 async def cmd_start_game(message: Message, bot: Bot) -> None:
     g = game_of(message.chat.id)
     if not g:
-        await message.reply("بازی فعال نیست.")
+        await TX.send(bot, message.chat.id, "بازی فعال نیست.")
         return
     if g.phase != Phase.LOBBY:
-        await message.reply("بازی قبلاً شروع شده.")
+        await TX.send(bot, message.chat.id, "بازی قبلاً شروع شده.")
         return
-    if message.from_user.user_id != g.host_id and \
-            not await is_admin(bot, message.chat.id, message.from_user.user_id):
-        await message.reply("فقط سازنده یا ادمین گروه می‌تواند بازی را شروع کند.")
+    if uid_of(message.from_user) != g.host_id and \
+            not await is_admin(bot, message.chat.id, uid_of(message.from_user)):
+        await TX.send(bot, message.chat.id, "فقط سازنده یا ادمین گروه می‌تواند بازی را شروع کند.")
         return
     await start_game(bot, g, message.chat.id)
 
 
 async def start_game(bot: Bot, g: Game, chat_id: int) -> None:
+    # پیش از شروع مطمئن شو همه کارتشان را می‌گیرند
+    blocked = [p for p in g.players.values() if not is_reachable(p.user_id)]
+    if blocked:
+        names = "، ".join(p.name for p in blocked)
+        await TX.send(
+            bot, chat_id,
+            f"🛑 **بازی شروع نشد.**\n\n"
+            f"این بازیکنان در چت خصوصی بات را استارت نکرده‌اند: **{names}**\n\n"
+            "هر کدام باید بات را باز کنند و `/start` بزنند، بعد دوباره «شروع» را بزنید.",
+        )
+        return
+
     try:
         g.start()
     except GameError as e:
-        await bot.send_message(chat_id, f"⚠️ {e}")
+        await TX.send(bot, chat_id, f"⚠️ {e}")
         return
 
-    await bot.send_message(
+    await TX.send(bot,
         chat_id,
         "🎬 **بازی شروع شد.**\n\n"
         "کارت نقش هر بازیکن به‌صورت خصوصی فرستاده شد.\n"
         "اگر پیام خصوصی نگرفتی، اول بات را `/start` کن.\n\n"
         "🔮 **شب معارفه:** نوستراداموس باید انتخاب کند.",
     )
-    # ارسال کارت‌های خصوصی
+    # کارت نقش خصوصی + (برای مافیا) فهرست هم‌تیمی‌ها
     for p in g.players.values():
-        await dm(bot, p.user_id, T.card_text(p, g))
+        sent = await dm(bot, p.user_id, T.card_text(p, g))
+        if not sent:
+            await TX.send(
+                bot, chat_id,
+                f"⚠️ کارت نقش **{p.name}** نرسید — باید بات را در چت خصوصی استارت کند.")
+
+    # گروه شبانهٔ مافیا: یک گفت‌وگوی خصوصی مشترک نداریم، پس هر مافیا
+    # فهرست هم‌تیمی‌ها را در کارت خودش دارد و رأی شب را پدرخوانده می‌دهد.
+    if g.rules.mafia_private_chat:
+        mafia = g.mafia_team()
+        for p in mafia:
+            mates = "، ".join(f"{m.name} (#{m.seat} · {m.role.name})"
+                              for m in mafia if m.user_id != p.user_id) or "—"
+            await dm(bot, p.user_id,
+                     f"🔪 **گروه مافیا**\n\nهم‌تیمی‌های تو: {mates}\n\n"
+                     "شلیک شب با **پدرخوانده** است. با هم هماهنگ کنید.",
+                     components=None)
 
     await run_intro(bot, g, chat_id)
 
@@ -195,7 +280,7 @@ async def begin_night_or_day(bot: Bot, g: Game, chat_id: int) -> None:
 # شب
 # ---------------------------------------------------------------------------
 async def night_phase(bot: Bot, g: Game, chat_id: int) -> None:
-    await bot.send_message(
+    await TX.send(bot,
         chat_id,
         f"🌙 **شب {g.day}**\n\nشهر به خواب رفت. نقش‌ها در پیام خصوصی بیدار می‌شوند.",
     )
@@ -256,7 +341,7 @@ def schedule_night_timeout(bot: Bot, g: Game, chat_id: int) -> None:
     async def waiter():
         await asyncio.sleep(90)
         if g.phase == Phase.NIGHT:
-            await bot.send_message(chat_id,
+            await TX.send(bot, chat_id,
                                    "⏳ زمان شب تمام شد. اقدام‌های انجام‌نشده نادیده گرفته می‌شوند.")
             await resolve_night_and_continue(bot, g, chat_id)
 
@@ -267,7 +352,7 @@ async def resolve_night_and_continue(bot: Bot, g: Game, chat_id: int) -> None:
     if g.phase != Phase.NIGHT:
         return
     report = g.resolve_night()
-    await bot.send_message(chat_id, T.dawn_text(report, g))
+    await TX.send(bot, chat_id, T.dawn_text(report, g))
     if g.check_winner():
         await finish(bot, g, chat_id)
         return
@@ -283,7 +368,7 @@ async def day_speech(bot: Bot, g: Game, chat_id: int) -> None:
     if speaker is None:
         await start_nominations(bot, g, chat_id)
         return
-    await bot.send_message(
+    await TX.send(bot,
         chat_id,
         f"🗣 **نوبت صحبت: {speaker.name}** (صندلی {speaker.seat})\n"
         f"⏱ {g.rules.speech_seconds} ثانیه\n\n"
@@ -304,7 +389,7 @@ def schedule_speech_timeout(bot: Bot, g: Game, chat_id: int,
         await asyncio.sleep(max(10, g.rules.speech_seconds))
         if g.phase == Phase.SPEECH and g.current_speaker() and \
                 g.current_speaker().user_id == speaker_id:
-            await bot.send_message(chat_id, "⏱ زمان تمام شد. نفر بعد.")
+            await TX.send(bot, chat_id, "⏱ زمان تمام شد. نفر بعد.")
             await next_speaker(bot, g, chat_id)
 
     TIMERS[key] = asyncio.create_task(waiter())
@@ -320,7 +405,7 @@ async def next_speaker(bot: Bot, g: Game, chat_id: int) -> None:
 
 async def start_nominations(bot: Bot, g: Game, chat_id: int) -> None:
     g.start_nomination()
-    await bot.send_message(
+    await TX.send(bot,
         chat_id,
         "🎯 **فاز نامزدی**\n\n"
         "هر کس می‌تواند یک نفر را نامزد کند (حداکثر ۳ نامزد).\n"
@@ -341,7 +426,7 @@ def schedule_nomination_timeout(bot: Bot, g: Game, chat_id: int) -> None:
             if g.nominations:
                 await open_vote(bot, g, chat_id)
             else:
-                await bot.send_message(chat_id, "⏳ کسی نامزد نشد. شب فرا می‌رسد.")
+                await TX.send(bot, chat_id, "⏳ کسی نامزد نشد. شب فرا می‌رسد.")
                 await go_night(bot, g, chat_id)
 
     TIMERS[chat_id] = asyncio.create_task(waiter())
@@ -351,11 +436,11 @@ async def open_vote(bot: Bot, g: Game, chat_id: int) -> None:
     try:
         g.start_vote()
     except GameError as e:
-        await bot.send_message(chat_id, f"⚠️ {e}")
+        await TX.send(bot, chat_id, f"⚠️ {e}")
         return
     names = "، ".join(f"{g.players[n].name} (#{g.players[n].seat})"
                       for n in g.nominations)
-    await bot.send_message(
+    await TX.send(bot,
         chat_id,
         f"🗳 **رأی‌گیری**\n\nنامزدها: {names}\n\n"
         + ("" if g.rules.mafia_day_vote else "🔒 در این سناریو مافیا رأی نمی‌دهد.\n")
@@ -387,11 +472,11 @@ async def close_vote_and_continue(bot: Bot, g: Game, chat_id: int) -> None:
     if tally:
         rows = "\n".join(f"  {g.players[u].name}: {v} رأی"
                          for u, v in sorted(tally.items(), key=lambda x: -x[1]))
-        await bot.send_message(chat_id, f"📊 **شمارش آرا**\n{rows}")
+        await TX.send(bot, chat_id, f"📊 **شمارش آرا**\n{rows}")
 
     if res["result"] == "defense":
         cand = g.players[res["candidate"]]
-        await bot.send_message(
+        await TX.send(bot, 
             chat_id,
             f"🗣 **دفاعیه: {cand.name}**\n"
             f"⏱ {g.rules.defense_seconds} ثانیه فرصت دارد.",
@@ -421,7 +506,7 @@ async def start_runoff(bot: Bot, g: Game, chat_id: int) -> None:
         await after_lynch(bot, g, chat_id, res)
         return
     cand = g.players[res["candidate"]]
-    await bot.send_message(
+    await TX.send(bot,
         chat_id,
         f"🗳 **رأی نهایی دربارهٔ {cand.name}**\n\n"
         "آیا او باید اعدام شود؟",
@@ -445,7 +530,7 @@ def schedule_runoff_timeout(bot: Bot, g: Game, chat_id: int) -> None:
 
 
 async def after_lynch(bot: Bot, g: Game, chat_id: int, res: dict) -> None:
-    await bot.send_message(chat_id, T.lynch_text(res, g))
+    await TX.send(bot, chat_id, T.lynch_text(res, g))
     if g.check_winner():
         await finish(bot, g, chat_id)
         return
@@ -462,7 +547,7 @@ async def go_night(bot: Bot, g: Game, chat_id: int) -> None:
 
 
 async def finish(bot: Bot, g: Game, chat_id: int) -> None:
-    await bot.send_message(chat_id, T.winner_text(g))
+    await TX.send(bot, chat_id, T.winner_text(g))
     GAMES.pop(chat_id, None)
     old = TIMERS.pop(chat_id, None)
     if old and not old.done():
@@ -477,31 +562,31 @@ async def finish(bot: Bot, g: Game, chat_id: int) -> None:
 async def cmd_me(message: Message, bot: Bot) -> None:
     g = game_of(message.chat.id)
     if not g:
-        await message.reply("بازی فعال نیست.")
+        await TX.send(bot, message.chat.id, "بازی فعال نیست.")
         return
-    p = g.players.get(message.from_user.user_id)
+    p = g.players.get(uid_of(message.from_user))
     if not p:
-        await message.reply("شما در این بازی نیستید.")
+        await TX.send(bot, message.chat.id, "شما در این بازی نیستید.")
         return
     if message.chat.type != "private":
-        await message.reply("🔒 کارت نقش را در چت خصوصی فرستادم.")
-    await dm(bot, message.from_user.user_id, T.card_text(p, g))
+        await TX.send(bot, message.chat.id, "🔒 کارت نقش را در چت خصوصی فرستادم.")
+    await dm(bot, uid_of(message.from_user), T.card_text(p, g))
 
 
 async def cmd_status(message: Message, bot: Bot) -> None:
     g = game_of(message.chat.id)
     if not g:
-        await message.reply("بازی فعال نیست.")
+        await TX.send(bot, message.chat.id, "بازی فعال نیست.")
         return
-    await message.reply(T.status_text(g))
+    await TX.send(bot, message.chat.id, T.status_text(g))
 
 
 async def cmd_rules_admin(message: Message, bot: Bot) -> None:
     g = game_of(message.chat.id)
     if not g:
-        await message.reply("اول با `/mafia` یک بازی بساز.")
+        await TX.send(bot, message.chat.id, "اول با `/mafia` یک بازی بساز.")
         return
-    await message.reply(T.rules_block(g.rules), components=KB.rules(g.rules))
+    await TX.send(bot, message.chat.id, T.rules_block(g.rules), components=KB.rules(g.rules))
 
 
 
@@ -513,27 +598,27 @@ async def cmd_vote(message: Message, bot: Bot) -> None:
     """رأی متنی: /vote 3 → رأی به صندلی ۳."""
     g = game_of(message.chat.id)
     if not g:
-        await message.reply("بازی فعال نیست.")
+        await TX.send(bot, message.chat.id, "بازی فعال نیست.")
         return
     parts = (message.content or "").split()
-    uid = message.from_user.user_id
+    uid = uid_of(message.from_user)
     if len(parts) < 2 or not parts[1].isdigit():
-        await message.reply("شکل درست: `/vote 3` — شمارهٔ صندلی نامزد.")
+        await TX.send(bot, message.chat.id, "شکل درست: `/vote 3` — شمارهٔ صندلی نامزد.")
         return
     seat = int(parts[1])
     target = next((p for p in g.players.values() if p.seat == seat), None)
     if not target:
-        await message.reply("چنین صندلی‌ای وجود ندارد.")
+        await TX.send(bot, message.chat.id, "چنین صندلی‌ای وجود ندارد.")
         return
     try:
         g.vote(uid, target.user_id)
         tally = g.vote_tally()
     except GameError as e:
-        await message.reply(f"⚠️ {e}")
+        await TX.send(bot, message.chat.id, f"⚠️ {e}")
         return
     txt = "\n".join(f"  {g.players[u].name}: {v}"
                     for u, v in sorted(tally.items(), key=lambda x: -x[1]))
-    await message.reply(f"🗳 رأی ثبت شد.\n\n{txt}")
+    await TX.send(bot, message.chat.id, f"🗳 رأی ثبت شد.\n\n{txt}")
     if len(g.votes) >= g.eligible_voters():
         if g.phase == Phase.RUNOFF:
             await after_lynch(bot, g, message.chat.id, g.close_runoff())
@@ -547,7 +632,7 @@ async def cmd_pass(message: Message, bot: Bot) -> None:
     if not g:
         return
     sp = g.current_speaker()
-    if g.phase == Phase.SPEECH and sp and sp.user_id == message.from_user.user_id:
+    if g.phase == Phase.SPEECH and sp and sp.user_id == uid_of(message.from_user):
         await next_speaker(bot, g, message.chat.id)
 
 
@@ -555,15 +640,15 @@ async def cmd_cancel(message: Message, bot: Bot) -> None:
     """لغو بازی توسط سازنده یا ادمین گروه."""
     g = game_of(message.chat.id)
     if not g:
-        await message.reply("بازی فعالی نیست.")
+        await TX.send(bot, message.chat.id, "بازی فعالی نیست.")
         return
-    allowed = (message.from_user.user_id == g.host_id
-               or await is_admin(bot, message.chat.id, message.from_user.user_id))
+    allowed = (uid_of(message.from_user) == g.host_id
+               or await is_admin(bot, message.chat.id, uid_of(message.from_user)))
     if not allowed:
-        await message.reply("فقط سازنده یا ادمین گروه می‌تواند بازی را لغو کند.")
+        await TX.send(bot, message.chat.id, "فقط سازنده یا ادمین گروه می‌تواند بازی را لغو کند.")
         return
     g.declare_draw("بازی توسط میزبان لغو شد")
-    await message.reply("🛑 بازی لغو شد.", components=None)
+    await TX.send(bot, message.chat.id, "🛑 بازی لغو شد.", components=None)
     await finish(bot, g, message.chat.id)
 
 
@@ -576,8 +661,8 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
     if not data or not data[0]:
         return
     msg = cb.message
-    chat_id = msg.chat.id if msg else None
-    uid = cb.user.user_id
+    chat_id = int(msg.chat.id) if msg else None
+    uid = uid_of(cb.user)
     g = game_of(chat_id) if chat_id else None
     head = data[0]
 
@@ -587,13 +672,13 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
             if not g:
                 return
             g.join(uid, cb.user.first_name or "بازیکن")
-            await bot.edit_message(chat_id, msg.message_id, T.lobby_text(g),
+            await TX.edit(bot, chat_id, msg.message_id, T.lobby_text(g),
                                    components=KB.lobby(g))
             return
 
         if head == "leave":
             if g and g.leave(uid):
-                await bot.edit_message(chat_id, msg.message_id, T.lobby_text(g),
+                await TX.edit(bot, chat_id, msg.message_id, T.lobby_text(g),
                                        components=KB.lobby(g))
             return
 
@@ -610,15 +695,15 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
         if head == "admin":
             sub = data[1] if len(data) > 1 else "back"
             if sub == "rules" and g:
-                await bot.edit_message(chat_id, msg.message_id,
+                await TX.edit(bot, chat_id, msg.message_id,
                                        T.rules_block(g.rules),
                                        components=KB.rules(g.rules))
             elif sub == "scenario":
-                await bot.edit_message(chat_id, msg.message_id,
+                await TX.edit(bot, chat_id, msg.message_id,
                                        "🎬 سناریو را انتخاب کن:",
                                        components=KB.scenario_menu())
             else:
-                await bot.edit_message(chat_id, msg.message_id,
+                await TX.edit(bot, chat_id, msg.message_id,
                                        "⚙️ **تنظیمات**",
                                        components=KB.admin_menu())
             return
@@ -640,7 +725,7 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
                     20 if r.speech_seconds == 45 else 30)
             elif key == "reveal":
                 r.reveal_on_death = not r.reveal_on_death
-            await bot.edit_message(chat_id, msg.message_id, T.rules_block(r),
+            await TX.edit(bot, chat_id, msg.message_id, T.rules_block(r),
                                    components=KB.rules(r))
             return
 
@@ -649,7 +734,7 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
                 key = data[1]
                 if key in SCENARIOS:
                     g.scenario = SCENARIOS[key]
-                    await bot.edit_message(chat_id, msg.message_id,
+                    await TX.edit(bot, chat_id, msg.message_id,
                                            T.lobby_text(g),
                                            components=KB.lobby(g))
             return
@@ -671,14 +756,14 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
                         pending.append(tid)
                 g._nost_picks = pending
                 if len(pending) < 3:
-                    await bot.edit_message(
+                    await TX.edit(bot, 
                         chat_id, msg.message_id,
                         f"🔮 انتخاب‌های تو: {len(pending)}/۳\nبعدی را انتخاب کن.",
                         components=KB.targets("nost:pick", g,
                                               exclude=set(pending) | {uid}))
                 else:
                     info = g.nostradamus_pick(uid, pending)
-                    await bot.edit_message(
+                    await TX.edit(bot, 
                         chat_id, msg.message_id,
                         f"🔮 از میان سه نفرِ انتخابی، **{info['mafia_in_picks']}** مافیا بود.\n\n"
                         "پیش‌بینی می‌کنی کدام ساید برنده می‌شود؟",
@@ -688,7 +773,7 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
                         ))
             elif data[1] == "side":
                 g.nostradamus_choose_side(uid, data[2])
-                await bot.edit_message(chat_id, msg.message_id,
+                await TX.edit(bot, chat_id, msg.message_id,
                                        "🔮 ثبت شد. از این پس برای برد ساید انتخابی‌ات بازی کن.")
                 await begin_night_or_day(bot, g, chat_id)
             return
@@ -696,17 +781,17 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
         # -------------------- اقدام‌های شب --------------------
         if head == "gf":                     # انتخاب نوع اقدام پدرخوانده
             if data[1] == "shoot":
-                await bot.edit_message(chat_id, msg.message_id,
+                await TX.edit(bot, chat_id, msg.message_id,
                                        "🔪 هدف شلیک امشب:",
                                        components=KB.targets("gfshoot", g,
                                                              exclude={uid}))
             elif data[1] == "sixth":
-                await bot.edit_message(
+                await TX.edit(bot, 
                     chat_id, msg.message_id,
                     "👁 اول یک بازیکن را انتخاب کن:",
                     components=KB.targets("sixthp", g, exclude={uid}))
             elif data[1] == "back":
-                await bot.edit_message(chat_id, msg.message_id,
+                await TX.edit(bot, chat_id, msg.message_id,
                                        "🎩 اقدام امشب؟",
                                        components=KB.godfather_choice(g))
             return
@@ -714,7 +799,7 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
         if head == "sixthp":                 # انتخاب نقش حدسی
             target = data[1]
             g._sixth_target = target
-            await bot.edit_message(
+            await TX.edit(bot, 
                 chat_id, msg.message_id,
                 "👁 نقش او را حدس بزن:",
                 components=KB.sixth_roles("sixthr"))
@@ -724,7 +809,7 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
             guess = data[1]
             target = int(getattr(g, "_sixth_target", 0))
             g.godfather_sixth(uid, target, guess)
-            await bot.edit_message(chat_id, msg.message_id,
+            await TX.edit(bot, chat_id, msg.message_id,
                                    "👁 حس ششم ثبت شد. امشب شلیکی انجام نمی‌شود.")
             await prompt_next_actor(bot, g, chat_id)
             return
@@ -733,7 +818,7 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
             target = data[1]
             if target != "pass":
                 g.mafia_kill(uid, int(target))
-            await bot.edit_message(chat_id, msg.message_id, "🔪 ثبت شد.")
+            await TX.edit(bot, chat_id, msg.message_id, "🔪 ثبت شد.")
             await prompt_next_actor(bot, g, chat_id)
             return
 
@@ -756,7 +841,7 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
                     g.matador_block(uid, tid)
                 elif role_key == "mafia":
                     g.night_actions[uid] = {"type": "pass"}
-            await bot.edit_message(chat_id, msg.message_id, "🌙 ثبت شد.")
+            await TX.edit(bot, chat_id, msg.message_id, "🌙 ثبت شد.")
             await prompt_next_actor(bot, g, chat_id)
             return
 
@@ -766,7 +851,7 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
                 g.constantine_revive(uid, int(target))
             else:
                 g.night_actions[uid] = {"type": "pass"}
-            await bot.edit_message(chat_id, msg.message_id, "🕯 ثبت شد.")
+            await TX.edit(bot, chat_id, msg.message_id, "🕯 ثبت شد.")
             await prompt_next_actor(bot, g, chat_id)
             return
 
@@ -780,7 +865,7 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
                 return
             g.nominate(uid, int(data[1]))
             names = "، ".join(f"{g.players[n].name}" for n in g.nominations)
-            await bot.edit_message(
+            await TX.edit(bot, 
                 chat_id, msg.message_id,
                 f"🎯 **نامزدها ({len(g.nominations)}/۳):** {names}",
                 components=KB.nomination(g))
@@ -792,7 +877,7 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
                 tally = g.vote_tally()
                 txt = "\n".join(f"  {g.players[u].name}: {v}"
                                 for u, v in sorted(tally.items(), key=lambda x: -x[1]))
-                await bot.send_message(chat_id, f"📊 **آرای فعلی**\n{txt}")
+                await TX.send(bot, chat_id, f"📊 **آرای فعلی**\n{txt}")
                 return
             phase_before = g.phase
             already = any(v.voter == uid for v in g.votes)
@@ -800,7 +885,7 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
             tally = g.vote_tally()
             txt = "\n".join(f"  {g.players[u].name}: {v}"
                             for u, v in sorted(tally.items(), key=lambda x: -x[1]))
-            await bot.send_message(chat_id, f"🗳 رأی ثبت شد.\n\n{txt}")
+            await TX.send(bot, chat_id, f"🗳 رأی ثبت شد.\n\n{txt}")
             # فقط رأی «جدید» می‌تواند رأی‌گیری را ببندد (اصلاح رأی نباید ببندد)
             if not already and len(g.votes) >= g.eligible_voters():
                 if phase_before == Phase.RUNOFF:
@@ -822,12 +907,12 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
                 await dm(bot, uid, "الان نوبت شما نیست.")
                 return
             if data[1] == "done":
-                await bot.edit_message(chat_id, msg.message_id, "✅ نوبت تمام شد.")
+                await TX.edit(bot, chat_id, msg.message_id, "✅ نوبت تمام شد.")
                 await next_speaker(bot, g, chat_id)
             elif data[1] == "challenge":
                 if not g.rules.allow_challenge:
                     return
-                await bot.edit_message(
+                await TX.edit(bot, 
                     chat_id, msg.message_id,
                     f"🤏 **{cb.user.first_name}** چالش می‌خواهد "
                     f"({g.rules.challenge_seconds} ثانیه).",
@@ -837,5 +922,9 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
     except GameError as e:
         await dm(bot, uid, f"⚠️ {e}")
     except Exception as e:
+        # خطای رایج: دکمهٔ یک بازیِ تمام‌شده یا پیامِ پاک‌شده
+        if "not found" in str(e).lower() or "message to edit" in str(e).lower():
+            log.debug("stale callback: %s", cb.data)
+            return
         log.exception("callback error: %s", e)
-        await dm(bot, uid, "⚠️ خطایی رخ داد.")
+        await dm(bot, uid, "⚠️ خطایی رخ داد. اگر تکرار شد، بازی را با `/cancel` ببندید.")

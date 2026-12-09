@@ -344,6 +344,29 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 
 
+class TestIdTypes(unittest.TestCase):
+    """رگرسیون: بله شناسهٔ کاربر را رشته می‌فرستد؛ نباید دو صندلی بگیرد."""
+
+    def test_string_id_joins_once(self):
+        g = make_game()
+        g.players.clear()          # لابی تازه
+        g.join("500", "الف")
+        self.assertEqual(len(g.players), 1)
+        self.assertIn(500, g.players)      # کلید همیشه int است
+        with self.assertRaises(GameError):  # همان نفر با نوع دیگر
+            g.join(500, "الف")
+
+    def test_string_id_can_vote(self):
+        g = make_game()
+        g.start(); g._enter_day(); g.start_nomination()
+        a = next(p for p in g.alive() if not p.is_mafia)   # مافیا رأی ندارد
+        b = next(p for p in g.alive() if p.user_id != a.user_id)
+        g.nominate(a.user_id, b.user_id)
+        g.start_vote()
+        g.vote(str(a.user_id), b.user_id)   # شناسهٔ رشته‌ای از سمت بله
+        self.assertEqual(g.vote_tally()[b.user_id], 1)
+
+
 class TestNightDeadlock(unittest.TestCase):
     """رگرسیون: نقشِ بدون توان نباید فاز شب را قفل کند."""
 

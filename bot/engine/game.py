@@ -139,6 +139,8 @@ class Game:
         return len(self.scenario.roles)
 
     def join(self, user_id: int, name: str) -> None:
+        # بله گاهی شناسه را رشته می‌فرستد؛ همه‌جا int نگه می‌داریم
+        user_id = int(user_id)
         if self.phase != Phase.LOBBY:
             raise GameError("ثبت‌نام این بازی بسته شده است.")
         if user_id in self.players:
@@ -163,6 +165,7 @@ class Game:
         self.players[user_id] = p
 
     def leave(self, user_id: int) -> bool:
+        user_id = int(user_id)
         if self.phase != Phase.LOBBY or user_id not in self.players:
             return False
         del self.players[user_id]
@@ -220,6 +223,7 @@ class Game:
         return [p.user_id for p in self.alive()]
 
     def get(self, user_id: int) -> Player:
+        user_id = int(user_id)
         if user_id not in self.players:
             raise GameError("شما در این بازی نیستید.")
         return self.players[user_id]

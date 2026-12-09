@@ -28,15 +28,17 @@ log = logging.getLogger("sim")
 
 # ---------------------------------------------------------------------------
 class FakeUser:
+    """مثل بله واقعی: user_id رشته است، نه عدد."""
+
     def __init__(self, uid: int, name: str):
-        self.user_id = uid
+        self.user_id = str(uid)
         self.first_name = name
         self.username = name
 
 
 class FakeChat:
     def __init__(self, cid: int, ctype: str = "group"):
-        self.id = cid
+        self.id = int(cid)
         self.type = ctype
         self.title = "گروه آزمایشی"
 
@@ -66,19 +68,31 @@ SENT: list[tuple] = []
 
 
 class FakeBot(Bot):
-    """Bot واقعی، اما بدون شبکه."""
+    """
+    Bot واقعی، اما بدون شبکه.
+
+    `_http` را None می‌گذاریم تا ack() بی‌خطر برگردد. متدهای زیر هم
+    override می‌شوند تا مسیر عادی کتابخانه شبیه‌سازی شود.
+    """
 
     def __init__(self, *a, **kw):
         super().__init__(token="123:TEST")
         self.sent: list[dict] = []
-        self._http = None          # ack() بدون کلاینت HTTP بی‌خطر برمی‌گردد
+        self._http = None
+        self.fail_markup = False    # اگر True، حالت «رشتهٔ JSON پذیرفته نمی‌شود»
 
     async def send_message(self, chat_id, text, *, components=None, **kw):
+        if components is not None and self.fail_markup:
+            import bale.error as E
+            raise E.APIError(400, "can't parse reply_markup JSON object")
         self.sent.append(dict(chat=chat_id, text=text, kb=components))
         SENT.append(("send", chat_id, text, components))
         return FakeMessage(FakeChat(chat_id), FakeUser(0, "bot"), text)
 
     async def edit_message(self, chat_id, message_id, text, *, components=None, **kw):
+        if components is not None and self.fail_markup:
+            import bale.error as E
+            raise E.APIError(400, "can't parse reply_markup JSON object")
         self.sent.append(dict(chat=chat_id, text=text, kb=components, edit=True))
         SENT.append(("edit", chat_id, text, components))
         return FakeMessage(FakeChat(chat_id), FakeUser(0, "bot"), text)
