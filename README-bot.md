@@ -142,8 +142,28 @@ python3 -m bot.main
 
 1. برو به `github.com/3punch/BaleMafia/settings/secrets/actions`
 2. **New repository secret**
-3. Name: `BALE_TOKEN` — Secret: توکن BotFather
-4. تب **Actions** → workflow `run-bot` → **Run workflow**
+3. Name: دقیقاً `BALE_TOKEN` (حروف بزرگ) — Secret: توکن BotFather
+   - ⚠️ فاصله یا خط اضافه در ابتدا/انتهای توکن نگذار
+   - ⚠️ اسم را با حرف بزرگ و کوچک عوض نکن؛ workflow دقیقاً همین را می‌خواند
+4. تب **Actions** → `run-bot` → **Run workflow** (شاخه: `main`)
+
+### ✅ چطور بفهمم درست کار کرد؟
+
+روی همان اجرا کلیک کن و در لاگ این خطوط را ببین:
+
+```
+▶️  شروع بات — 11:37:02Z
+INFO  mafia: starting bot…
+INFO  mafia: bot ready: @your_bot_username
+```
+
+اگر `bot ready` را دیدی، بات روی بله زنده است. برو در گروه `/mafia` بزن.
+
+| خطای احتمالی در لاگ | معنا | راه‌حل |
+|---|---|---|
+| `BALE_TOKEN تنظیم نشده است` | Secret اسم دیگری دارد | اسم را دقیقاً `BALE_TOKEN` کن |
+| `InvalidToken: Unauthorized` | توکن ناقص/غلط کپی شده | دوباره از BotFather کپی کن |
+| `bot ready` نمی‌آید ولی خطایی نیست | هنوز در حال اتصال | ۱ دقیقه صبر کن |
 
 ### ⚠️ محدودیت مهم (بخوان!)
 
