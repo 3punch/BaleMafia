@@ -1,0 +1,70 @@
+# ⚙️ اجرای خودکار بات روی GitHub Actions
+#
+# توکن را در Settings → Secrets and variables → Actions بگذار
+# با اسم BALE_TOKEN — هرگز در کد یا فایل.
+#
+# ─────────────────────────────────────────────────────────────
+# ⚠️ محدودیت واقعی (بخوان!)
+#
+# GitHub Actions «سرور همیشه‌روشن» نیست. هر job حداکثر ۶ ساعت است.
+# برای همین:
+#   • داخل هر job، بات هر ۵ ساعت و ۳۰ دقیقه خودش را ری‌استارت می‌کند
+#     تا به سقف ۶ ساعت نخورد و قطعی خشک نداشته باشیم.
+#   • بین دو job (بعد از ۳۴۰ دقیقه) یک شکاف کوتاه هست.
+#   • با هر ری‌استارت، بازیِ در جریان از بین می‌رود (وضعیت در RAM است).
+#
+# اگر بازی‌های واقعی و بلند می‌خواهی، Dockerfile را روی یک VPS یا
+# Railway/Render بگذار — راهنما در README-bot.md.
+# ─────────────────────────────────────────────────────────────
+
+name: run-bot
+
+on:
+  workflow_dispatch:          # اجرای دستی از تب Actions
+  schedule:
+    # هر ۶ ساعت: بعد از پایان یک job، حداکثر ۶ ساعت بعدی دوباره شروع می‌شود.
+    # (GitHub cron را ممکن است با تاخیر اجرا کند — این طبیعی است.)
+    - cron: "0 0,6,12,18 * * *"
+
+# از اجرای هم‌زمان دو نمونه جلوگیری می‌کند (دو بات = تداخل در صف آپدیت‌ها)
+concurrency:
+  group: bale-mafia-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355        # زیر سقف ۶ ساعتهٔ گیت‌هاب
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: نصب وابستگی‌ها
+        run: pip install -r requirements.txt
+
+      - name: اجرای بات (ری‌استارت هر ۵.۵ ساعت)
+        env:
+          BALE_TOKEN: ${{ secrets.BALE_TOKEN }}
+          LOG_LEVEL: INFO
+        run: |
+          set -u
+          DEADLINE=$(( $(date +%s) + 330*60 ))   # ۵ ساعت و نیم
+
+          while [ "$(date +%s)" -lt "$DEADLINE" ]; do
+            echo "▶️  شروع بات — $(date -u +%H:%M:%SZ)"
+            # SIGTERM باعث خاموشی تمیز می‌شود؛ timeout خودش می‌فرستد
+            timeout --signal=TERM --kill-after=30s 20000s \
+              python3 -m bot.main || echo "بات با کد $? متوقف شد"
+            echo "⏸️  بات متوقف شد — ۱۰ ثانیه صبر و دوباره"
+            sleep 10
+          done
+
+          echo "✅ پنجرهٔ این job تمام شد؛ job بعدی با cron شروع می‌شود."

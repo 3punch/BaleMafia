@@ -1,0 +1,10 @@
+n,m,voting,town_win,mafia_win
+9,2,plurality,51.2,48.8
+11,3,plurality,13.57,86.42
+15,4,plurality,6.5,93.5
+9,2,majority,34.85,65.15
+11,3,majority,4.36,95.64
+15,4,majority,0.24,99.76
+9,2,abstain,0.0,100.0
+11,3,abstain,0.0,100.0
+15,4,abstain,0.0,100.0

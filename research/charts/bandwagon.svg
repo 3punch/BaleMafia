@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" font-family="Vazirmatn, 'Segoe UI', Tahoma, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="86.0" y1="354.0" x2="766.0" y2="354.0" stroke="#ece9f2" stroke-width="1"/>
+<text x="74.0" y="358.0" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">0٪</text>
+<line x1="86.0" y1="299.8" x2="766.0" y2="299.8" stroke="#ece9f2" stroke-width="1"/>
+<text x="74.0" y="303.8" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">10٪</text>
+<line x1="86.0" y1="245.6" x2="766.0" y2="245.6" stroke="#ece9f2" stroke-width="1"/>
+<text x="74.0" y="249.6" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">20٪</text>
+<line x1="86.0" y1="191.5" x2="766.0" y2="191.5" stroke="#ece9f2" stroke-width="1"/>
+<text x="74.0" y="195.5" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">30٪</text>
+<line x1="86.0" y1="137.3" x2="766.0" y2="137.3" stroke="#ece9f2" stroke-width="1"/>
+<text x="74.0" y="141.3" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">40٪</text>
+<line x1="86.0" y1="83.1" x2="766.0" y2="83.1" stroke="#ece9f2" stroke-width="1"/>
+<text x="74.0" y="87.1" font-size="11.5" fill="#6f6d7e" text-anchor="end" font-weight="400" opacity="1">50٪</text>
+<text x="86.0" y="376.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0</text>
+<text x="295.2" y="376.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0.2</text>
+<text x="504.5" y="376.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0.4</text>
+<text x="713.7" y="376.0" font-size="11.5" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">0.6</text>
+<line x1="86.0" y1="354.0" x2="766.0" y2="354.0" stroke="#ccc6d9" stroke-width="1.4"/>
+<line x1="86.0" y1="354.0" x2="86.0" y2="56.0" stroke="#ccc6d9" stroke-width="1.4"/>
+<text x="20" y="205.0" font-size="12" fill="#6f6d7e" text-anchor="middle" transform="rotate(-90 20 205.0)">درصد برد شهروندان</text>
+<text x="426.0" y="416.0" font-size="12" fill="#6f6d7e" text-anchor="middle" font-weight="400" opacity="1">احتمال همرأی‌شدن با نامزدِ پیشتاز</text>
+<path d="M 86.0 342.0 L 295.2 297.5 L 504.5 208.3 L 713.7 96.2" fill="none" stroke="#1d5fa8" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="86.0" cy="342.0" r="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.8"/>
+<circle cx="295.2" cy="297.5" r="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.8"/>
+<circle cx="504.5" cy="208.3" r="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.8"/>
+<circle cx="713.7" cy="96.2" r="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.8"/>
+<path d="M 86.0 353.2 L 295.2 333.4 L 504.5 234.7 L 713.7 97.6" fill="none" stroke="#0d7d70" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="86.0" cy="353.2" r="4" fill="#0d7d70" stroke="#fff" stroke-width="1.8"/>
+<circle cx="295.2" cy="333.4" r="4" fill="#0d7d70" stroke="#fff" stroke-width="1.8"/>
+<circle cx="504.5" cy="234.7" r="4" fill="#0d7d70" stroke="#fff" stroke-width="1.8"/>
+<circle cx="713.7" cy="97.6" r="4" fill="#0d7d70" stroke="#fff" stroke-width="1.8"/>
+<line x1="86.0" y1="16.0" x2="106.0" y2="16.0" stroke="#1d5fa8" stroke-width="3.4"/>
+<text x="113.0" y="20.0" font-size="11.2" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">۱۱ بازیکن</text>
+<line x1="190.0" y1="16.0" x2="210.0" y2="16.0" stroke="#0d7d70" stroke-width="3.4"/>
+<text x="217.0" y="20.0" font-size="11.2" fill="#15141c" text-anchor="start" font-weight="400" opacity="1">۱۵ بازیکن</text>
+</svg>
