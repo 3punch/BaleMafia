@@ -21,7 +21,14 @@ import logging
 import os
 import sys
 
-from bale import Bot, CallbackQuery, Message
+try:
+    from bale import Bot, CallbackQuery, Message
+except ModuleNotFoundError:          # پیام خوانا به‌جای Traceback
+    raise SystemExit(
+        "⚠️  کتابخانهٔ python-bale-bot نصب نیست.\n\n"
+        "   pip install -r requirements.txt\n\n"
+        "  (اگر از venv استفاده می‌کنی، اول فعالش کن.)\n"
+    )
 
 from .app import handlers as H
 from .app import texts as T
