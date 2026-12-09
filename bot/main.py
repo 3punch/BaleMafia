@@ -89,9 +89,28 @@ def build_bot(token: str) -> Bot:
 
     @bot.listen("on_ready")
     async def on_ready() -> None:
+        # اولین کاری که بعد از اتصال انجام می‌شود: دور ریختن صف کهنه
+        await _drain_backlog(bot)
         log.info("bot ready: %s", bot.user)
 
     return bot
+
+
+async def _drain_backlog(bot: Bot) -> None:
+    """
+    پاک کردن پیام‌های کهنهٔ صف قبل از شروع.
+
+    چرا مهم است: اگر بات در GitHub Actions (یا هر جای دیگری) هر چند ساعت
+    ری‌استارت شود، صفِ آپدیت‌های قدیمی دوباره تحویل داده می‌شود و بات
+    ممکن است دستورهای چند ساعت پیش را دوباره اجرا کند (مثلاً `/mafia` تکراری).
+    با فراخوانی `getUpdates` بدون offset و صرف‌نظر کردن از نتیجه، صف خالی می‌شود.
+    """
+    try:
+        stale = await bot.get_updates(limit=100)
+        if stale:
+            log.info("صف قدیمی پاک شد: %d آپدیت نادیده گرفته شد", len(stale))
+    except Exception as e:
+        log.debug("drain failed: %s", e)
 
 
 def main() -> None:

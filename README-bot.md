@@ -132,6 +132,47 @@ python3 -m bot.main
 | `/cancel` | گروه | لغو بازی (سازنده/ادمین) |
 | `/help` | هر جا | راهنما |
 
+
+---
+
+## ☁️ اجرا روی GitHub با Secrets (بدون گذاشتن توکن در کد)
+
+اگر نمی‌خواهی توکن روی کامپیوترت باشد، می‌توانی آن را در
+**Settings → Secrets and variables → Actions** ریپو بگذاری:
+
+1. برو به `github.com/3punch/BaleMafia/settings/secrets/actions`
+2. **New repository secret**
+3. Name: `BALE_TOKEN` — Secret: توکن BotFather
+4. تب **Actions** → workflow `run-bot` → **Run workflow**
+
+### ⚠️ محدودیت مهم (بخوان!)
+
+GitHub Actions **سرور همیشه‌روشن نیست**:
+
+| | |
+|---|---|
+| حداکثر مدت هر job | **۶ ساعت** — بعد از آن قطع می‌شود |
+| اجرای دوباره | با `cron` هر ۵ ساعت خودکار بالا می‌آید |
+| وضعیت بازی | با هر ری‌استارت **صفر** می‌شود (بازیِ در جریان از بین می‌رود) |
+| تاخیر روشن‌شدن | تا ~۱۰ دقیقه بعد از قطعی |
+
+یعنی این روش برای **آزمایش و بازی‌های کوتاه** خوب است، ولی برای گروهی که
+همیشه مافیا بازی می‌کند مناسب نیست. برای آن، مسیر Docker را ببین ▼
+
+### روش پیشنهادی برای ۲۴ ساعته: Docker
+
+```bash
+docker build -t bale-mafia .
+docker run -d --restart=always -e BALE_TOKEN="123:ABC" --name mafia bale-mafia
+```
+
+می‌توانی همان توکن را روی **Railway / Render / Fly.io / VPS** در بخش
+Environment Variables بگذاری — آن‌ها Secrets گیت‌هاب نیستند، متغیر محیطی
+میزبان‌اند و بات بدون قطعی اجرا می‌شود.
+
+> 🔐 در هر سه روش، توکن **هیچ‌وقت** داخل ریپو نیست. تفاوت فقط این است که
+> GitHub Actions فضای همیشه‌روشن نمی‌دهد.
+
 ---
 
 ## 🧪 تست بدون توکن
